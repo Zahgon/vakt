@@ -48,7 +48,7 @@ class In(ListRule):
     For example: actions={'method': In('read', 'write', 'delete')}. In inquiry: action={'method': 'read'}
     """
     def satisfied(self, what, inquiry=None):
-        return _one_in_list(what, self.data)
+        pass
 
 
 class NotIn(ListRule):
@@ -57,7 +57,7 @@ class NotIn(ListRule):
     For example: actions=[{'method': NotIn('read', 'write', 'delete')}]. In inquiry: action={'method': 'purge'}
     """
     def satisfied(self, what, inquiry=None):
-        return not _one_in_list(what, self.data)
+        pass
 
 
 class AllIn(ListRule):
@@ -66,9 +66,7 @@ class AllIn(ListRule):
     For example: actions=[{'methods': AllIn('read', 'write', 'delete')}]. In inquiry: action={'method': ['purge', 'get]}
     """
     def satisfied(self, what, inquiry=None):
-        if not isinstance(what, list):
-            raise TypeError('Value should be of list type')
-        return _all_in_list(what, self.data)
+        pass
 
 
 class AllNotIn(ListRule):
@@ -77,9 +75,7 @@ class AllNotIn(ListRule):
     For example: actions=[{'methods': AllNotIn('read', 'write')}]. In inquiry: action={'method': ['list', 'get]}
     """
     def satisfied(self, what, inquiry=None):
-        if not isinstance(what, list):
-            raise TypeError('Value should be of list type')
-        return not _all_in_list(what, self.data)
+        pass
 
 
 class AnyIn(ListRule):
@@ -88,9 +84,7 @@ class AnyIn(ListRule):
     For example: actions=[{'methods': AnyIn('read', 'write', 'delete')}]. In inquiry: action={'method': ['list', 'get]}
     """
     def satisfied(self, what, inquiry=None):
-        if not isinstance(what, list):
-            raise TypeError('Value should be of list type')
-        return _any_in_list(what, self.data)
+        pass
 
 
 class AnyNotIn(ListRule):
@@ -99,18 +93,16 @@ class AnyNotIn(ListRule):
     For example: actions=[{'methods': AnyNotIn('read', 'write')}]. In inquiry: action={'method': ['list', 'get]}
     """
     def satisfied(self, what, inquiry=None):
-        if not isinstance(what, list):
-            raise TypeError('Value should be of list type')
-        return bool(set(what).difference(self.data))
+        pass
 
 
 def _one_in_list(what, data):
-    return what in data
+    pass
 
 
 def _all_in_list(what, data):
-    return set(what).issubset(data)
+    pass
 
 
 def _any_in_list(what, data):
-    return bool(data.intersection(set(what)))
+    pass

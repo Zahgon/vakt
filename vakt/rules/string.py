@@ -42,11 +42,7 @@ class Equal(StringRule):
     For example: context={'country': Equal('Mozambique', True)}
     """
     def satisfied(self, what, inquiry=None):
-        if isinstance(what, str):
-            if self.ci:
-                return what.lower() == self.val.lower()
-            return what == self.val
-        return False
+        pass
 
 
 class PairsEqual(Rule):
@@ -56,16 +52,7 @@ class PairsEqual(Rule):
     For example: context={'scores': PairsEqual()}
     """
     def satisfied(self, what, inquiry=None):
-        if not isinstance(what, list):
-            return False
-        for pair in what:
-            if len(pair) != 2:
-                return False
-            if not isinstance(pair[0], str) and not isinstance(pair[1], str):
-                return False
-            if pair[0] != pair[1]:
-                return False
-        return True
+        pass
 
 
 class RegexMatch(Rule):
@@ -82,7 +69,7 @@ class RegexMatch(Rule):
             raise TypeError('pattern should be a valid regexp string. Error %s' % e)
 
     def satisfied(self, what, inquiry=None):
-        return bool(self.regex.match(str(what)))
+        pass
 
 
 class StartsWith(StringRule):
@@ -91,11 +78,7 @@ class StartsWith(StringRule):
     For example: context={'file': StartsWith('Route-', ci=True)}
     """
     def satisfied(self, what, inquiry=None):
-        if isinstance(what, str):
-            if self.ci:
-                return what.lower().startswith(self.val.lower())
-            return what.startswith(self.val)
-        return False
+        pass
 
 
 class EndsWith(StringRule):
@@ -104,11 +87,7 @@ class EndsWith(StringRule):
     For example: context={'file': EndsWith('.txt')}
     """
     def satisfied(self, what, inquiry=None):
-        if isinstance(what, str):
-            if self.ci:
-                return what.lower().endswith(self.val.lower())
-            return what.endswith(self.val)
-        return False
+        pass
 
 
 class Contains(StringRule):
@@ -117,11 +96,7 @@ class Contains(StringRule):
     For example: context={'file': Contains('sun')}
     """
     def satisfied(self, what, inquiry=None):
-        if isinstance(what, str):
-            if self.ci:
-                return self.val.lower() in what.lower()
-            return self.val in what
-        return False
+        pass
 
 
 # Classes marked for removal in next releases

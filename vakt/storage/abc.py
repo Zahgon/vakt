@@ -41,14 +41,7 @@ class Storage(metaclass=ABCMeta):
 
         Returns generator
         """
-        limit, offset = batch, 0
-        while True:
-            policies = list(self.get_all(limit, offset))
-            if len(policies) == 0:
-                return
-            for policy in policies:
-                yield policy
-            offset = offset + limit
+        pass
 
     @abstractmethod
     def find_for_inquiry(self, inquiry, checker=None):
@@ -78,7 +71,4 @@ class Storage(metaclass=ABCMeta):
 
     @staticmethod
     def _check_limit_and_offset(limit, offset):
-        if limit < 0:
-            raise ValueError("Limit can't be negative")
-        if offset < 0:
-            raise ValueError("Offset can't be negative")
+        pass

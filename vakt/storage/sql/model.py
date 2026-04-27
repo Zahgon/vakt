@@ -73,8 +73,7 @@ class PolicyModel(Base):
 
             :param policy: object of type policy
         """
-        rvalue = cls()
-        return cls._save(policy, model=rvalue)
+        pass
 
     def update(self, policy):
         """
@@ -82,7 +81,7 @@ class PolicyModel(Base):
 
             :param policy: object of type policy
         """
-        self._save(policy, model=self)
+        pass
 
     def to_policy(self):
         """
@@ -90,22 +89,7 @@ class PolicyModel(Base):
 
             :return: object of type `Policy`
         """
-        return Policy(uid=self.uid,
-                      effect=ALLOW_ACCESS if self.effect else DENY_ACCESS,
-                      description=self.description,
-                      context=Rule.from_json(self.context),
-                      subjects=[
-                          self._policy_element_from_db(self.type, x.subject, x.subject_string)
-                          for x in self.subjects
-                      ],
-                      resources=[
-                          self._policy_element_from_db(self.type, x.resource, x.resource_string)
-                          for x in self.resources
-                      ],
-                      actions=[
-                          self._policy_element_from_db(self.type, x.action, x.action_string)
-                          for x in self.actions
-                      ])
+        pass
 
     @classmethod
     def _save(cls, policy, model):
@@ -115,43 +99,12 @@ class PolicyModel(Base):
             :param policy: object of type Policy
             :param model: object of type PolicyModel
         """
-        policy_json = policy.to_json()
-        policy_dict = json.loads(policy_json)
-        model.uid = policy_dict['uid']
-        model.type = policy_dict['type']
-        model.effect = policy_dict['effect'] == ALLOW_ACCESS
-        model.description = policy_dict['description']
-        model.context = json.dumps(policy_dict['context'])
-        model.subjects = [
-            PolicySubjectModel(subject=x, subject_string=string, subject_regex=compiled)
-            for y in policy_dict['subjects']
-            for (x, string, compiled) in cls._policy_element_to_db(policy, y)
-        ]
-        model.resources = [
-            PolicyResourceModel(resource=x, resource_string=string, resource_regex=compiled)
-            for y in policy_dict['resources']
-            for (x, string, compiled) in cls._policy_element_to_db(policy, y)
-        ]
-        model.actions = [
-            PolicyActionModel(action=x, action_string=string, action_regex=compiled)
-            for y in policy_dict['actions']
-            for (x, string, compiled) in cls._policy_element_to_db(policy, y)
-        ]
-        return model
+        pass
 
     @classmethod
     def _policy_element_to_db(cls, policy, el):
-        json_value, string_value, compiled = None, None, None
-        if policy.type == TYPE_STRING_BASED:
-            string_value = el
-            if policy.start_tag in el and policy.end_tag in el:
-                compiled = compile_regex(el, policy.start_tag, policy.end_tag).pattern
-        else:  # it's a rule-based policy and it's value is a json
-            json_value = json.dumps(el)
-        yield (json_value, string_value, compiled)
+        pass
 
     @classmethod
     def _policy_element_from_db(cls, policy_type, element_json, element_string):
-        if policy_type == TYPE_STRING_BASED:
-            return element_string
-        return Rule.from_json(element_json)
+        pass

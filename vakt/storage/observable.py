@@ -13,28 +13,22 @@ class ObservableMutationStorage(Subject):
         super().__init__()
 
     def add(self, policy):
-        res = self.storage.add(policy)
-        self.notify()
-        return res
+        pass
 
     def update(self, policy):
-        res = self.storage.update(policy)
-        self.notify()
-        return res
+        pass
 
     def delete(self, uid):
-        res = self.storage.delete(uid)
-        self.notify()
-        return res
+        pass
 
     def get(self, uid):
-        return self.storage.get(uid)
+        pass
 
     def get_all(self, limit, offset):
-        return self.storage.get_all(limit, offset)
+        pass
 
     def retrieve_all(self, *args, **kwargs):
-        return self.storage.retrieve_all(*args, **kwargs)
+        pass
 
     def find_for_inquiry(self, inquiry, checker=None):
-        return self.storage.find_for_inquiry(inquiry, checker)
+        pass

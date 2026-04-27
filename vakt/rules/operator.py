@@ -37,11 +37,7 @@ class Eq(OperatorRule):
     For example: context={'referralCount': Eq(90)}
     """
     def satisfied(self, what, inquiry=None):
-        if isinstance(self.val, tuple):
-            val = list(self.val)
-        else:
-            val = self.val
-        return val == what
+        pass
 
 
 class NotEq(OperatorRule):
@@ -50,11 +46,7 @@ class NotEq(OperatorRule):
     For example: subjects=[{'stars': NotEq(100)}]
     """
     def satisfied(self, what, inquiry=None):
-        if isinstance(self.val, tuple):
-            val = list(self.val)
-        else:
-            val = self.val
-        return val != what
+        pass
 
 
 class Greater(OperatorRule):
@@ -63,7 +55,7 @@ class Greater(OperatorRule):
     For example: subjects=[{'stars': Greater(100)}]
     """
     def satisfied(self, what, inquiry=None):
-        return what > self.val
+        pass
 
 
 class Less(OperatorRule):
@@ -72,7 +64,7 @@ class Less(OperatorRule):
     For example: subjects=[{'stars': Less(100)}]
     """
     def satisfied(self, what, inquiry=None):
-        return what < self.val
+        pass
 
 
 class GreaterOrEqual(OperatorRule):
@@ -81,7 +73,7 @@ class GreaterOrEqual(OperatorRule):
     For example: subjects=[{'stars': GreaterOrEqual(100), 'name': Eq('Jason')}]
     """
     def satisfied(self, what, inquiry=None):
-        return what >= self.val
+        pass
 
 
 class LessOrEqual(OperatorRule):
@@ -90,4 +82,4 @@ class LessOrEqual(OperatorRule):
     For example: subjects=[{'stars': LessOrEqual(100), 'name': Eq('Jason')}]
     """
     def satisfied(self, what, inquiry=None):
-        return what <= self.val
+        pass

@@ -22,10 +22,7 @@ class Rule(JsonSerializer, PrettyPrint, metaclass=ABCMeta):
 
     @classmethod
     def from_json(cls, data):
-        try:
-            return cls._parse(data)
-        except ValueError as e:
-            raise RuleCreationError(str(e))
+        pass
 
     def _data(self):
-        return self
+        pass

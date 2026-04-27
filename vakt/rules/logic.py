@@ -32,8 +32,7 @@ class BooleanRule(Rule, metaclass=ABCMeta):
      - expressions
     """
     def satisfied(self, what, inquiry=None):
-        res = what() if callable(what) else what
-        return bool(res) == self.val
+        pass
 
     @property
     @abstractmethod
@@ -49,7 +48,7 @@ class Truthy(BooleanRule):
     """
     @property
     def val(self):
-        return True
+        pass
 
 
 class Falsy(BooleanRule):
@@ -59,7 +58,7 @@ class Falsy(BooleanRule):
     """
     @property
     def val(self):
-        return False
+        pass
 
 
 class CompositionRule(Rule, metaclass=ABCMeta):
@@ -80,8 +79,7 @@ class And(CompositionRule):
     For example: subjects=[{'stars': And(Greater(50), Less(120)), 'name': Eq('Jimmy')}]
     """
     def satisfied(self, what, inquiry=None):
-        answers = [x.satisfied(what, inquiry) for x in self.rules]
-        return len(answers) > 0 and all(answers)
+        pass
 
 
 class Or(CompositionRule):
@@ -91,10 +89,7 @@ class Or(CompositionRule):
     For example: subjects=[{'stars': Or(Greater(50), Less(120)), 'name': Eq('Jimmy')}]
     """
     def satisfied(self, what, inquiry=None):
-        for rule in self.rules:
-            if rule.satisfied(what, inquiry):
-                return True
-        return False
+        pass
 
 
 class Not(Rule):
@@ -109,7 +104,7 @@ class Not(Rule):
         self.rule = rule
 
     def satisfied(self, what, inquiry=None):
-        return not self.rule.satisfied(what, inquiry)
+        pass
 
 
 class Any(Rule):
@@ -119,7 +114,7 @@ class Any(Rule):
     """
 
     def satisfied(self, what=None, inquiry=None):
-        return True
+        pass
 
 
 class Neither(Rule):
@@ -129,4 +124,4 @@ class Neither(Rule):
     """
 
     def satisfied(self, what=None, inquiry=None):
-        return False
+        pass

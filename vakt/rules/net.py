@@ -27,15 +27,7 @@ class CIDR(Rule):
         self.cidr = cidr
 
     def satisfied(self, what, inquiry=None):
-        if not isinstance(what, str):
-            return False
-        try:
-            ip = ipaddress.ip_address(what)
-            net = ipaddress.ip_network(self.cidr)
-        except ValueError:
-            log.exception('Error %s satisfied', type(self).__name__)
-            return False
-        return ip in net
+        pass
 
 
 # Classes marked for removal in next releases

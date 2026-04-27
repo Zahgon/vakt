@@ -24,15 +24,7 @@ class InquiryMatchAbstract(Rule, metaclass=ABCMeta):
         self.attribute = attribute
 
     def satisfied(self, what, inquiry=None):
-        if not inquiry:
-            return False
-        inquiry_value = getattr(inquiry, self._field_name())
-        if self.attribute is not None:
-            if isinstance(inquiry_value, dict) and self.attribute in inquiry_value:
-                inquiry_value = inquiry_value[self.attribute]
-            else:
-                return False
-        return what == inquiry_value
+        pass
 
     @abstractmethod
     def _field_name(self):
@@ -45,7 +37,7 @@ class SubjectMatch(InquiryMatchAbstract):
     For example: resources=[SubjectMatch('nick')]
     """
     def _field_name(self):
-        return 'subject'
+        pass
 
 
 class ActionMatch(InquiryMatchAbstract):
@@ -54,7 +46,7 @@ class ActionMatch(InquiryMatchAbstract):
     For example: resources=[{'ref': ActionMatch('ref_method')}]
     """
     def _field_name(self):
-        return 'action'
+        pass
 
 
 class ResourceMatch(InquiryMatchAbstract):
@@ -63,7 +55,7 @@ class ResourceMatch(InquiryMatchAbstract):
     For example: resources=[ResourceMatch('sub-category')]
     """
     def _field_name(self):
-        return 'resource'
+        pass
 
 
 class SubjectEqual(Rule):
@@ -73,7 +65,7 @@ class SubjectEqual(Rule):
     This Rule only works for string-based policies.
     """
     def satisfied(self, what, inquiry=None):
-        return inquiry and isinstance(what, str) and what == inquiry.subject
+        pass
 
 
 class ActionEqual(Rule):
@@ -83,7 +75,7 @@ class ActionEqual(Rule):
     This Rule only works for string-based policies.
     """
     def satisfied(self, what, inquiry=None):
-        return inquiry and isinstance(what, str) and what == inquiry.action
+        pass
 
 
 class ResourceIn(Rule):
@@ -93,4 +85,4 @@ class ResourceIn(Rule):
     This Rule only works for string-based policies.
     """
     def satisfied(self, what, inquiry=None):
-        return inquiry and isinstance(what, list) and inquiry.resource in what
+        pass

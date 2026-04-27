@@ -21,29 +21,24 @@ class JsonSerializer:
         Create object from a JSON string
         Returns a new instance of a class
         """
-        return cls._parse(data)
+        pass
 
     def to_json(self, sort=False):
         """
         Get JSON representation of an object
         """
-        jsonpickle.set_encoder_options('json', sort_keys=sort)
-        return jsonpickle.encode(self._data())
+        pass
 
     @classmethod
     def _parse(cls, data):
         """Parse JSON string and return data"""
-        try:
-            return jsonpickle.decode(data)
-        except ValueError as err:
-            log.exception('Error creating %s from json.', cls.__name__)
-            raise err
+        pass
 
     def _data(self):
         """
         Get the object data. Is useful for overriding in custom classes
         """
-        return vars(self)
+        pass
 
 
 class PrettyPrint:
@@ -71,14 +66,13 @@ class Subject:
         """
         Detach listener from this subject
         """
-        self._listeners.remove(listener)
+        pass
 
     def notify(self):
         """
         Notify all attached listeners about event
         """
-        for listener in self._listeners:
-            listener.update()
+        pass
 
 
 class Observer(metaclass=ABCMeta):

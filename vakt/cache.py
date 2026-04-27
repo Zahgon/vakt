@@ -73,74 +73,49 @@ class EnfoldCache:
             self.populate()
 
     def populate(self):
-        for p in self.storage.retrieve_all(self.populate_step_size):
-            self.cache.add(p)
+        pass
 
     def add(self, policy):
         """
         Cache storage `add`
         """
-        # we aren't catching any exceptions - just letting them pass
-        res = self.storage.add(policy)
-        self.cache.add(policy)
-        return res
+        pass
 
     def get(self, uid):
         """
         Cache storage `get`
         """
-        policy = self.cache.get(uid)
-        if policy:
-            return policy
-        log.warning(
-            '%s cache miss for get Policy with UID=%s. Trying to get it from backend storage',
-            type(self).__name__, uid
-        )
-        return self.storage.get(uid)
+        pass
 
     def get_all(self, limit, offset):
         """
         Cache storage `get_all`
         """
-        result = list(self.cache.get_all(limit, offset))
-        if len(result) > 0:
-            return result
-        return self.storage.get_all(limit, offset)
+        pass
 
     def retrieve_all(self, *args, **kwargs):
         """
         Cache storage `retrieve_all`
         """
-        result = list(self.cache.retrieve_all(*args, **kwargs))
-        if len(result) > 0:
-            return result
-        return self.storage.retrieve_all(*args, **kwargs)
+        pass
 
     def find_for_inquiry(self, inquiry, checker=None):
         """
         Cache storage `find_for_inquiry`
         """
-        result = list(self.cache.find_for_inquiry(inquiry, checker))
-        if len(result) > 0:
-            return result
-        log.warning('%s cache miss for find_for_inquiry. Trying it from backend storage', type(self).__name__)
-        return self.storage.find_for_inquiry(inquiry, checker)
+        pass
 
     def update(self, policy):
         """
         Cache storage `update`
         """
-        res = self.storage.update(policy)
-        self.cache.update(policy)
-        return res
+        pass
 
     def delete(self, uid):
         """
         Cache storage `delete`
         """
-        res = self.storage.delete(uid)
-        self.cache.delete(uid)
-        return res
+        pass
 
 
 class AllowanceCache(Observer):
@@ -168,13 +143,13 @@ class AllowanceCache(Observer):
         We need to invalidate cache since policy set is changed with each add/delete/update storage action,
         thus old Guard answers on inquiries are will be no longer valid.
         """
-        self.cache.invalidate()
+        pass
 
     def info(self):
         """
         Get information about current cache.
         """
-        return self.cache.info()
+        pass
 
 
 class AllowanceCacheBackend(metaclass=ABCMeta):
@@ -219,11 +194,10 @@ class LRUCache(AllowanceCacheBackend):
         self._wrapped_func = None
 
     def wrap(self, func):
-        self._wrapped_func = lru_cache(self.maxsize)(func)
-        return self._wrapped_func
+        pass
 
     def invalidate(self):
-        self._wrapped_func.cache_clear()
+        pass
 
     def info(self):
-        return self._wrapped_func.cache_info()
+        pass
